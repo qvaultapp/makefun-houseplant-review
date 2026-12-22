@@ -6,6 +6,7 @@ function writeSentence(text) {
   if (!text || text !== text.trim()) throw new Error('sentence must be non-empty with no stray padding');
   if (text.length > 160) throw new Error('sentence over 160 characters');
   if (text.includes('\n') || text.includes('\r')) throw new Error('sentence must be one line');
+  if (!text.endsWith('.')) throw new Error('sentence must end with a full stop');
   const dir = process.env.OUTPUT_DIR || '/output';
   try {
     fs.mkdirSync(dir, { recursive: true });
